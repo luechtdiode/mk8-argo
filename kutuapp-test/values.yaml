@@ -12,7 +12,7 @@ kutuapp:
   replicaCount: 1
   image:
     repository: luechtdiode/kutuapp
-    tag: import-pg-index-issue-missing-riegen
+    tag: import-pg-index-issue-missing-riegen-a3fe359
     pullPolicy: Always
   network:
     metrics:
