@@ -1,8 +1,7 @@
 name: traefik
 apiVersion: v2
-version: 3.2.0
+version: 41.7.0
 dependencies:
   - name: traefik
-    version: "~33.2.1"
+    version: "41.7.0"
     repository: https://helm.traefik.io/traefik
-

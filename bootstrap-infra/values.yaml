@@ -1,5 +1,5 @@
 repository: https://github.com/luechtdiode/mk8-argo.git
-branch: mk8-131
+branch: master
 bootstrap:
  - name: sealed-secrets
  #- name: openebs

@@ -1,5 +1,5 @@
 repository: https://github.com/luechtdiode/mk8-argo.git
-branch: mk8-131
+branch: master
 bootstrap:
  - name: sealed-secrets
  # - name: openebs
@@ -12,8 +12,9 @@ bootstrap:
  - name: kubernetes-dashboard
  #- name: velero
  - name: storj
+ - name: s3-gateway
+   monitoring: true
  - name: pg-admin
- #- name: kmgetubs19
  - name: kmgetubs19-static
  - name: kutuapp-test
    monitoring: true

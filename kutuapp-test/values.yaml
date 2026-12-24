@@ -12,7 +12,7 @@ kutuapp:
   replicaCount: 1
   image:
     repository: luechtdiode/kutuapp
-    tag: master-a608a3f
+    tag: import-pg-index-issue-missing-riegen-a3fe359
     pullPolicy: Always
   network:
     metrics:
@@ -67,6 +67,8 @@ kutuapp:
     #  value: "2024-01-01"
     - name: X_SMTP_SENDERAPPNAME
       value: KuTu App Testsystem
+    - name: X_APP_REMOTE_HOSTNAME
+      value: test-kutuapp.sharevic.net
     - name: X_KUTU_SECRET
       valueFrom:
         secretKeyRef:
@@ -105,82 +107,3 @@ kutuapp:
   - mountPath: /home/kutuapp/db
     subPath: db
     name: kutuapp-data
-
-mailer:
-  nodeSelector: {}
-  tolerations: []
-  affinity: {}
-  podAnnotations: {}
-
-  replicaCount: 1
-  imagePullSecrets: []
-  nameOverride: ""
-  fullnameOverride: ""
-
-  image:
-    repository: ghcr.io/arhat-dev/proton-bridge
-    pullPolicy: IfNotPresent
-    tag: "1.8"
-
-  env:
-  - name: PUB_KEY
-    valueFrom:
-      secretKeyRef:
-        name: bridge-secret
-        key: pub.gpg
-  - name: SEC_KEY
-    valueFrom:
-      secretKeyRef:
-        name: bridge-secret
-        key: secret.gpg
-  - name: CRED_DIR_NAME
-    valueFrom:
-      secretKeyRef:
-        name: bridge-secret
-        key: cred_dirname.txt
-  - name: CRED_FILE_NAME
-    valueFrom:
-      secretKeyRef:
-        name: bridge-secret
-        key: cred_filename.txt
-  - name: CRED_FILE_CONTENT
-    valueFrom:
-      secretKeyRef:
-        name: bridge-secret
-        key: cred.gpg
-  - name: PROTONMAIL_USERNAME
-    valueFrom:
-      secretKeyRef:
-        name: bridge-secret
-        key: username
-  - name: PROTONMAIL_PASSWORD
-    valueFrom:
-      secretKeyRef:
-        name: bridge-secret
-        key: password
-
-  podSecurityContext:
-    fsGroup: 1000
-
-  securityContext:
-    capabilities:
-      drop:
-      - ALL
-    readOnlyRootFilesystem: false
-    runAsNonRoot: true
-    runAsUser: 1000
-
-  service:
-    type: NodePort
-    smtp:
-      port: 30587
-    imap:
-      port: 30143
-
-  resources: {}
-    # limits:
-    #   cpu: 100m
-    #   memory: 128Mi
-    # requests:
-    #   cpu: 100m
-    #   memory: 128Mi

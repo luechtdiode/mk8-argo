@@ -3,44 +3,12 @@ routes:
     domain: kutuapp.sharevic.net
     port: 5757
     portSecure: 5757
-  - name: kutuapp-waf
-    domain: kutuapp.interpolar.ch
-    port: 5858
-    portSecure: 5858
-
-kutuapp-waf:
-  replicaCount: 3
-  image:
-    repository: luechtdiode/nginx-naxsi
-    tag: v1.0.1
-  defaultAffinityRules:
-    enabled: false
-  network:
-    http:
-      containerPort: 80
-      servicePort: 5858
-  service:
-    type: NodePort
-  resources:
-    requests:
-      cpu: 0.2
-      memory: 32Mi
-    limits:
-      cpu: 3.00
-      memory: 128Mi
-  volumeMounts:
-    - name: nginx-config
-      mountPath: /etc/nginx
-  volumes:
-    - name: nginx-config
-      configMap:
-        name: nginx-cm
 
 kutuapp:
   replicaCount: 1
   image:
     repository: luechtdiode/kutuapp
-    tag: v2r3b22
+    tag: import-pg-index-issue-missing-riegen-a3fe359
   network:
     metrics:
       servicePort: 3000
@@ -97,6 +65,10 @@ kutuapp:
         secretKeyRef:
           name: kutu-postgres-secret
           key: password
+    - name: X_SMTP_SENDERAPPNAME
+      value: KuTu App (Produktion)
+    - name: X_APP_REMOTE_HOSTNAME
+      value: kutuapp.sharevic.net
     - name: X_DONATION_LINK
       value: "https://kutuapp.zahls.ch/de/pay?cid=2eaa5545&donation[preselect_amount]=:betrag"
     - name: X_DONATION_PRICE
