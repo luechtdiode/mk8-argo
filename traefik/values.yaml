@@ -5,9 +5,6 @@ templates:
   http_redirect:
     enable: true
 
-core:
-  strictTLSOptions: true
-
 traefik:
   # fullnameOverride: traefik
 
@@ -15,6 +12,8 @@ traefik:
     # -- Can be used to use globally v2 router syntax. Deprecated since v3.4 /!\.
     # See https://doc.traefik.io/traefik/v3.0/migration/v2-to-v3/#new-v3-syntax-notable-changes
     # defaultRuleSyntax: "v3"
+    strictHTTPServersTransport: false
+    strictTLSOptions: true
 
   gateway:
     # -- When providers.kubernetesGateway.enabled, deploy a default gateway
@@ -156,7 +155,6 @@ traefik:
     ## -- Single service is using `MixedProtocolLBService` feature gate.
     ## -- When set to false, it will create two Service, one for TCP and one for UDP.
     single: true
-    type: LoadBalancer
     # -- Additional annotations applied to both TCP and UDP services (e.g. for cloud provider specific config)
     annotations: {}
     # -- Additional annotations for TCP service only
@@ -168,6 +166,7 @@ traefik:
     # -- Additional entries here will be added to the service spec.
     # -- Cannot contain type, selector or ports entries.
     spec:
+      type: LoadBalancer
       externalTrafficPolicy: Local
     # externalTrafficPolicy: Cluster
     # loadBalancerIP: "1.2.3.4"
