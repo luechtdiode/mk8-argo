@@ -2,7 +2,7 @@ s3-gateway:
   replicaCount: 1
   image:
     repository: docker.io/cloud37io/s3-encryption-gateway
-    tag: "0.12.2"
+    tag: "1.1.1"
     pullPolicy: IfNotPresent
   env:
     - name: LISTEN_ADDR
