@@ -2536,9 +2536,7 @@ monitoring:
       ##
       jobLabel: node-exporter
     releaseLabel: true
-    extraArgs:
-      - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run/containerd/.+|var/lib/docker/.+|var/lib/kubelet/.+)($|/)
-      - --collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs|erofs)$
+    extraArgs: []
     service:
       portName: http-metrics
       ipDualStack:
@@ -2921,6 +2919,7 @@ monitoring:
 
       patch:
         enabled: true
+        secretType: ""
         image:
           registry: ghcr.io
           repository: jkroepke/kube-webhook-certgen
@@ -3910,9 +3909,9 @@ monitoring:
       ## on scaling down and deleting statefulset, respectively.
       ## Requires Kubernetes version 1.27.0+.
       ## Ref: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#persistentvolumeclaim-retention
-      persistentVolumeClaimRetentionPolicy: {}
-      #  whenDeleted: Retain
-      #  whenScaled: Retain
+      persistentVolumeClaimRetentionPolicy:
+        whenDeleted: Retain
+        whenScaled: Retain
 
       ## If true, pass --storage.tsdb.max-block-duration=2h to prometheus. This is already done if using Thanos
       ##
@@ -4346,22 +4345,13 @@ monitoring:
       ## Prometheus StorageSpec for persistent data
       ## ref: https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/platform/storage.md
       ##
-      storageSpec: {}
-      ## Using PersistentVolumeClaim
-      ##
-      #  volumeClaimTemplate:
-      #    spec:
-      #      storageClassName: gluster
-      #      accessModes: ["ReadWriteOnce"]
-      #      resources:
-      #        requests:
-      #          storage: 50Gi
-      #      selector: {}
-
-      ## Using tmpfs volume
-      ##
-      #  emptyDir:
-      #    medium: Memory
+      storageSpec:
+        volumeClaimTemplate:
+          spec:
+            accessModes: ["ReadWriteOnce"]
+            resources:
+              requests:
+                storage: 60Gi
 
       # Additional volumes on the output StatefulSet definition.
       volumes: []
