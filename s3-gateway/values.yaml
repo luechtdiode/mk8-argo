@@ -197,11 +197,11 @@ valkey:
   replica:
     enabled: false
 
-  dataStorage:
+  persistence:
     enabled: true
-    requestedSize: 2Gi        # Pflicht - ohne diesen Wert erzeugt pvc.yaml kein PVC
-    className: microk8s-hostpath
-    keepPvc: true             # In-flight-MPU-State hat 7 Tage TTL
+    size: 2Gi                 # Pflicht - ohne diesen Wert erzeugt pvc.yaml kein PVC
+    storageClass: microk8s-hostpath
+    keepOnUninstall: true     # In-flight-MPU-State hat 7 Tage TTL
 
   auth:
     enabled: true
@@ -214,7 +214,7 @@ valkey:
   # Wird ans Ende der generierten valkey.conf angehaengt, ueberschreibt also
   # wirksam. noeviction ist Pflicht: ein LRU-Eviction wuerde MPU-State-Records
   # entfernen und laufende Multipart-Uploads zerstoeren.
-  valkeyConfig: |
+  extraConfig: |
     maxmemory 384mb
     maxmemory-policy noeviction
 
@@ -226,8 +226,7 @@ valkey:
       memory: 512Mi   # nur mit maxmemory darueber - sonst OOM-Kill statt sauberer Fehler
       cpu: 500m
 
-  # Chart-Default ist enabled: false - der Pod gilt als Ready, bevor er
-  # tatsaechlich Verbindungen annimmt.
+  # Chart-Default ist in 1.x an - explizit gesetzt fuer Klarheit.
   readinessProbe:
     enabled: true
 
