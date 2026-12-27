@@ -38,8 +38,8 @@ monitoring:
     ## It deploys a corresponding clusterrole, clusterrolebinding and serviceaccount to apply the CRDs.
     ## This feature is in preview, off by default and may change in the future.
     upgradeJob:
-      enabled: false
-      forceConflicts: false
+      enabled: true
+      forceConflicts: true
       image:
         busybox:
           registry: docker.io
@@ -113,7 +113,9 @@ monitoring:
 
       ## Annotations to add to the upgrade-crd job
       ##
-      annotations: {}
+      annotations:
+        argocd.argoproj.io/hook: PreSync
+        argocd.argoproj.io/hook-delete-policy: HookSucceeded
 
       ## Labels to add to the upgrade-crd pod
       ##
@@ -2536,9 +2538,7 @@ monitoring:
       ##
       jobLabel: node-exporter
     releaseLabel: true
-    extraArgs:
-      - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run/containerd/.+|var/lib/docker/.+|var/lib/kubelet/.+)($|/)
-      - --collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs|erofs)$
+    extraArgs: []
     service:
       portName: http-metrics
       ipDualStack:
@@ -2921,6 +2921,7 @@ monitoring:
 
       patch:
         enabled: true
+        secretType: ""
         image:
           registry: ghcr.io
           repository: jkroepke/kube-webhook-certgen
