@@ -38,8 +38,8 @@ monitoring:
     ## It deploys a corresponding clusterrole, clusterrolebinding and serviceaccount to apply the CRDs.
     ## This feature is in preview, off by default and may change in the future.
     upgradeJob:
-      enabled: true
-      forceConflicts: true
+      enabled: false
+      forceConflicts: false
       image:
         busybox:
           registry: docker.io
@@ -113,9 +113,7 @@ monitoring:
 
       ## Annotations to add to the upgrade-crd job
       ##
-      annotations:
-        argocd.argoproj.io/hook: PreSync
-        argocd.argoproj.io/hook-delete-policy: HookSucceeded
+      annotations: {}
 
       ## Labels to add to the upgrade-crd pod
       ##
