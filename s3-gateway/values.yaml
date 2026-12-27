@@ -2,7 +2,7 @@ s3-gateway:
   replicaCount: 1
   image:
     repository: docker.io/cloud37io/s3-encryption-gateway
-    tag: "0.12.2"
+    tag: "0.13.0"
     pullPolicy: IfNotPresent
   env:
     - name: LISTEN_ADDR
@@ -235,7 +235,7 @@ opndrive:
   replicaCount: 1
   image:
     repository: ghcr.io/opndrive/opndrive
-    tag: "3.1.1"
+    tag: "3.2"
     pullPolicy: IfNotPresent
 
   network:
