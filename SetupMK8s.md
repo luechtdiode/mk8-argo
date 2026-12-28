@@ -56,10 +56,10 @@ kubectl apply -f ~/microk8s-setup/admin-cluster-rolebinding.yaml
 kubectl -n kube-system get secret $(kubectl -n kube-system get sa/admin-user -o jsonpath="{.secrets[0].name}") -o go-template="{{.data.token | base64decode}}"
 ```
 
-Make dashboard accessible (optional)
-------------------------------------
+Make headlamp accessible (optional)
+-----------------------------------
 ```bash
-kubectl patch svc kubernetes-dashboard -n kube-system -p '{"spec": {"type": "NodePort"}}'
+kubectl -n headlamp port-forward svc/headlamp 8080:80
 ```
 
 Install OpenEBS storage

@@ -94,7 +94,7 @@ function installAdmin() {
 }
 
 function getKubeAdminToken() {
-  kubectl -n kubernetes-dashboard get secret admin-user -o go-template="{{.data.token | base64decode}}"
+  kubectl -n headlamp get secret admin-user -o go-template="{{.data.token | base64decode}}"
 }
 
 function installSealedSecrets() {
