@@ -1,0 +1,7 @@
+apiVersion: v2
+name: headlamp
+version: 1.0.0
+dependencies:
+  - name: headlamp
+    version: 0.47.0
+    repository: https://kubernetes-sigs.github.io/headlamp/

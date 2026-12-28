@@ -84,10 +84,10 @@ argo-cd:
         name: sealed-secrets
         type: helm
         url: https://bitnami-labs.github.io/sealed-secrets
-      kube-dashboard:
-        name: kubernetes-dashboard
+      headlamp-repo:
+        name: headlamp
         type: helm
-        url: https://kubernetes.github.io/dashboard/
+        url: https://kubernetes-sigs.github.io/headlamp/
       rook-release-repo:
         name: rook-release
         type: helm

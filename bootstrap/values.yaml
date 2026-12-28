@@ -9,7 +9,7 @@ bootstrap:
  - name: argocd
  - name: prometheus
    monitoring: true
- - name: kubernetes-dashboard
+ - name: headlamp
  #- name: velero
  - name: storj
  #- name: rclone

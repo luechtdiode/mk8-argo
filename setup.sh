@@ -125,11 +125,15 @@ fi
 sudo microk8s enable metrics-server
 #sudo microk8s enable openebs
 sudo microk8s enable hostpath-storage
-sudo microk8s enable dashboard
 wait
 sudo microk8s status --wait-ready
-waitForDeployment kubernetes-dashboard kubernetes-dashboard-web
-kubectl patch svc kubernetes-dashboard-kong-proxy -n kubernetes-dashboard -p '{"spec": {"type": "NodePort"}}'
+
+helm repo add headlamp https://kubernetes-sigs.github.io/headlamp/
+helm repo update headlamp
+helm install headlamp headlamp/headlamp -n headlamp --create-namespace --set service.type=NodePort --set clusterRoleBinding.create=false
+waitForDeployment headlamp headlamp
+echo "Headlamp via NodePort (http://<node-ip>:<NodePort>)"
+kubectl get svc headlamp -n headlamp
 
 sudo iptables -P FORWARD ACCEPT
 sudo ufw allow in on cni0 && sudo ufw allow out on cni0
@@ -206,5 +210,5 @@ fi
 # sudo microk8s enable cis-hardening
 
 echo "Admin $admintoken"
-echo "Dashboard Service NodePort"
-kubectl get svc -n kube-system | grep kubernetes-dashboard
+echo "Headlamp via NodePort (http://<node-ip>:<NodePort>) or https://kube.interpolar.ch"
+kubectl get svc headlamp -n headlamp

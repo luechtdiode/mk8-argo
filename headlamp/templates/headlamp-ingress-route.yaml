@@ -1,0 +1,18 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: headlamp-ingress-route
+  namespace: headlamp
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`kube.interpolar.ch`)
+      priority: 10
+      services:
+        - name: headlamp
+          port: http
+      middlewares:
+        - name: secure
+          namespace: traefik

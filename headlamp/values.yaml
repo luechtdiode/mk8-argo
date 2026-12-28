@@ -1,0 +1,20 @@
+headlamp:
+  replicaCount: 1
+  config:
+    inCluster: true
+    inClusterContextName: main
+    unsafeUseServiceAccountToken: false
+  clusterRoleBinding:
+    create: false
+  service:
+    type: NodePort
+    port: 80
+  ingress:
+    enabled: false
+  resources:
+    requests:
+      cpu: 100m
+      memory: 200Mi
+    limits:
+      cpu: 250m
+      memory: 400Mi

@@ -25,7 +25,7 @@ bash -ci "$(curl -fsSL https://raw.githubusercontent.com/luechtdiode/mk8-argo/mk
 After bootstrapping via argo-cd, some deployments hung stuck sometimes.
 Follow these steps to solve the issues:
 
-_login into kube-dashboard (kubectl get svc -n kube-system, get NodePort, cat .kube/config get token)_
+_login into headlamp (https://kube.interpolar.ch, get token with `kubectl -n headlamp get secret admin-user -o go-template="{{.data.token | base64decode}}"`)_
 
 ### External routing to nginx not found
 * check, whether the loadbalancer MetalLB could take the given nic_ips.
