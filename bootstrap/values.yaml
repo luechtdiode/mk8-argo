@@ -27,6 +27,6 @@ bootstrap:
    monitoring: true
  - name: adventscalendar
    monitoring: true
- - name: argo-workflows
- - name: argo-events
- - name: argo-events-playground-test
+ #- name: argo-workflows
+ #- name: argo-events
+ #- name: argo-events-playground-test
