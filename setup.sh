@@ -22,7 +22,7 @@ then
   git pull
   cd ..
 else
-  git clone -b master --single-branch https://github.com/luechtdiode/mk8-argo.git
+  git clone -b mk8-137 --single-branch https://github.com/luechtdiode/mk8-argo.git
 fi
 
 sudo microk8s stop

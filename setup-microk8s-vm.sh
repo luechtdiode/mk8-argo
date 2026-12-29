@@ -3,7 +3,7 @@
 # start with sudo bash -i setup-microk8s-vm.sh
 
 git clone https://github.com/luechtdiode/mk8-argo.git
-git checkout master
+git checkout mk8-137
 
 # setup micok8s from ground up
 # sudo snap remove microk8s

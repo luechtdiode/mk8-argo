@@ -1,5 +1,5 @@
 repository: https://github.com/luechtdiode/mk8-argo.git
-branch: master
+branch: mk8-137
 bootstrap:
  - name: sealed-secrets
  #- name: openebs
@@ -9,4 +9,4 @@ bootstrap:
    monitoring: true
  - name: harbor  
  - name: argocd
-  - name: headlamp
+ - name: headlamp
