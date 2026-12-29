@@ -1,8 +1,7 @@
 name: sealed-secretes
 apiVersion: v2
-version: 2.18.0
+version: 2.22.0
 dependencies:
     - name: sealed-secrets
-      appVersion: v0.34.0
-      version: 2.18.0
+      version: 2.22.0
       repository: https://bitnami.github.io/sealed-secrets

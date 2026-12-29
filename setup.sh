@@ -125,11 +125,15 @@ fi
 sudo microk8s enable metrics-server
 #sudo microk8s enable openebs
 sudo microk8s enable hostpath-storage
-sudo microk8s enable dashboard
 wait
 sudo microk8s status --wait-ready
-waitForDeployment kubernetes-dashboard kubernetes-dashboard-web
-kubectl patch svc kubernetes-dashboard-kong-proxy -n kubernetes-dashboard -p '{"spec": {"type": "NodePort"}}'
+
+helm repo add headlamp https://kubernetes-sigs.github.io/headlamp/
+helm repo update headlamp
+helm install headlamp headlamp/headlamp -n headlamp --create-namespace --set service.type=NodePort --set clusterRoleBinding.create=false
+waitForDeployment headlamp headlamp
+echo "Headlamp via NodePort (http://<node-ip>:<NodePort>)"
+kubectl get svc headlamp -n headlamp
 
 sudo iptables -P FORWARD ACCEPT
 sudo ufw allow in on cni0 && sudo ufw allow out on cni0
@@ -138,7 +142,7 @@ sudo ufw default allow routed
 # install kubeseal
 if [ ! -f /usr/local/bin/kubeseal ]; then
   mkdir tmp
-  wget https://github.com/bitnami-labs/sealed-secrets/releases/download/v0.34.0/kubeseal-0.34.0-linux-amd64.tar.gz -O - | tar xz -C $(pwd)/tmp
+  wget https://github.com/bitnami-labs/sealed-secrets/releases/download/v0.41.2/kubeseal-0.41.2-linux-amd64.tar.gz -O - | tar xz -C $(pwd)/tmp
   sudo install -m 755 tmp/kubeseal /usr/local/bin/kubeseal
   rm -rf tmp
 else
@@ -206,5 +210,5 @@ fi
 # sudo microk8s enable cis-hardening
 
 echo "Admin $admintoken"
-echo "Dashboard Service NodePort"
-kubectl get svc -n kube-system | grep kubernetes-dashboard
+echo "Headlamp via NodePort (http://<node-ip>:<NodePort>) or https://kube.interpolar.ch"
+kubectl get svc headlamp -n headlamp

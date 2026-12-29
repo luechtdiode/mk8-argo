@@ -94,13 +94,13 @@ function installAdmin() {
 }
 
 function getKubeAdminToken() {
-  kubectl -n kubernetes-dashboard get secret admin-user -o go-template="{{.data.token | base64decode}}"
+  kubectl -n headlamp get secret admin-user -o go-template="{{.data.token | base64decode}}"
 }
 
 function installSealedSecrets() {
   # sealed-secrets
   cd sealed-secrets
-  helm repo add sealed-secrets https://bitnami-labs.github.io/sealed-secrets
+  helm repo add sealed-secrets https://bitnami.github.io/sealed-secrets
   helm repo update
   helm dependencies update
   kubectl create namespace sealed-secrets

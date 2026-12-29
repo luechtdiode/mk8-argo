@@ -9,4 +9,4 @@ bootstrap:
    monitoring: true
  - name: harbor  
  - name: argocd
- - name: kubernetes-dashboard
+  - name: headlamp

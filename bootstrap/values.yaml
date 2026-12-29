@@ -9,7 +9,7 @@ bootstrap:
  - name: argocd
  - name: prometheus
    monitoring: true
- - name: kubernetes-dashboard
+ - name: headlamp
  #- name: velero
  - name: storj
  - name: s3-gateway
@@ -27,6 +27,6 @@ bootstrap:
    monitoring: true
  - name: adventscalendar
    monitoring: true
- - name: argo-workflows
- - name: argo-events
- - name: argo-events-playground-test
+ #- name: argo-workflows
+ #- name: argo-events
+ #- name: argo-events-playground-test
