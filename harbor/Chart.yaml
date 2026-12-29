@@ -1,8 +1,0 @@
-name: harbor
-apiVersion: v2
-version: 2.12.0
-dependencies:
-  - name: harbor
-    version: "~1.15.0"
-    repository: https://helm.goharbor.io
-
