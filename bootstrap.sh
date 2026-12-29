@@ -100,7 +100,7 @@ function getKubeAdminToken() {
 function installSealedSecrets() {
   # sealed-secrets
   cd sealed-secrets
-  helm repo add sealed-secrets https://bitnami-labs.github.io/sealed-secrets
+  helm repo add sealed-secrets https://bitnami.github.io/sealed-secrets
   helm repo update
   helm dependencies update
   kubectl create namespace sealed-secrets

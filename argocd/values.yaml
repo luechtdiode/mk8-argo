@@ -83,7 +83,7 @@ argo-cd:
       bitnami-sealed-secrets-repo:
         name: sealed-secrets
         type: helm
-        url: https://bitnami-labs.github.io/sealed-secrets
+        url: https://bitnami.github.io/sealed-secrets
       headlamp-repo:
         name: headlamp
         type: helm

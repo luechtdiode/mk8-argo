@@ -9,7 +9,7 @@ wget https://github.com/bitnami-labs/sealed-secrets/releases/download/v0.41.2/ku
 sudo install -m 755 tmp/kubeseal /usr/local/bin/kubeseal
 rm -rf tmp
 
-helm repo add sealed-secrets https://bitnami-labs.github.io/sealed-secrets
+helm repo add sealed-secrets https://bitnami.github.io/sealed-secrets
 helm repo update
 helm dependencies update
 kubectl create namespace sealed-secrets
